@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EventPulse – Participant Registration</title>
+  <style>
+    :root{
+      --brand:#ff8c00; /* primary orange */
+      --brand-600:#e37f00;
+      --text:#111827;
+      --muted:#6b7280;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --ring:#e5e7eb;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";color:var(--text);background:var(--bg);}
+    a{color:var(--brand);text-decoration:none}
+    img{max-width:100%;display:block;border-radius:12px}
+    .container{max-width:1040px;margin:0 auto;padding:0 1rem}
+    /* Header */
+    header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--ring);z-index:10}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+    .brand{display:flex;align-items:center;gap:.5rem;font-weight:800}
+    .brand-icon{width:20px;height:20px;border-radius:4px;background:linear-gradient(135deg,#ffd24d, #ff8c00)}
+    nav ul{display:flex;gap:1.5rem;list-style:none;padding:0;margin:0}
+    .login{border:1px solid var(--ring);background:#fff;border-radius:999px;padding:.5rem 1rem;font-weight:600}
+    /* Hero */
+    .hero{padding:3rem 0 1rem;text-align:center}
+    .hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:0 0 .5rem}
+    .hero p{color:var(--muted);margin:0 auto 1.25rem;max-width:720px}
+    /* Card */
+    .card{background:var(--card);border:1px solid var(--ring);border-radius:var(--radius);padding:1.5rem;box-shadow:0 10px 24px rgba(0,0,0,.04);}
+    /* Tabs */
+    .tabs{display:flex;gap:.5rem;background:#f3f4f6;border-radius:999px;padding:.375rem;align-self:flex-start}
+    .tab{appearance:none;border:none;background:transparent;padding:.5rem 1rem;border-radius:999px;font-weight:700;cursor:pointer}
+    .tab.active{background:#fff;color:#111;border:1px solid var(--ring);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+    /* Form */
+    form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+    .field{display:flex;flex-direction:column;gap:.375rem}
+    label{font-size:.9rem;font-weight:600}
+    input{border:1px solid var(--ring);border-radius:10px;padding:.75rem .9rem;font-size:1rem;background:#fff}
+    .actions{grid-column:1/-1;margin-top:.5rem}
+    .btn-primary{width:100%;border:none;background:var(--brand);color:#fff;border-radius:999px;padding:.9rem 1.25rem;font-weight:800;cursor:pointer}
+    .btn-primary:hover{background:var(--brand-600)}
+    .hint{grid-column:1/-1;text-align:center;color:var(--muted);margin-top:.25rem}
+    /* Layout wrapper */
+    .grid{display:grid;grid-template-columns:1fr;gap:2rem;margin:1rem 0 3rem}
+    @media (min-width:900px){
+      .grid{grid-template-columns:1fr}
+      .form-wrap{max-width:760px;margin:0 auto}
+    }
+    footer{border-top:1px solid var(--ring);padding:1rem 0;margin-top:2rem;color:var(--muted);font-size:.9rem}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"></span> EventPulse</div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="login" href="#">Login</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="container hero">
+    <h1>Your Event Journey Starts Here!</h1>
+    <p>Join EventPulse and experience unforgettable moments. Register as a student or public participant below.</p>
+    <figure class="container" style="max-width:780px;margin:1rem auto 0">
+      <img src="https://picsum.photos/1200/620" alt="Group of people smiling in an office corridor" />
+    </figure>
+  </section>
+
+  <!-- Registration Card -->
+  <section class="container form-wrap">
+    <div class="card" role="region" aria-labelledby="regTitle">
+      <h2 id="regTitle" style="margin:0 0 .5rem;font-size:1.5rem">Participant Registration</h2>
+      <p style="color:var(--muted);margin:.25rem 0 1rem">Choose your participant type to begin your registration.</p>
+
+      <div class="tabs" role="tablist" aria-label="Participant type">
+        <button class="tab active" id="tab-student" role="tab" aria-selected="true" aria-controls="panel-student" type="button">Student Participant</button>
+        <button class="tab" id="tab-public" role="tab" aria-selected="false" aria-controls="panel-public" type="button">Public Participant</button>
+      </div>
+
+      <!-- Student form -->
+      <form id="panel-student" role="tabpanel" aria-labelledby="tab-student">
+        <div class="field">
+          <label for="name-st">Full Name</label>
+          <input id="name-st" name="full_name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email-st">Email</label>
+          <input id="email-st" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field student-only">
+          <label for="sid-st">Student ID</label>
+          <input id="sid-st" name="student_id" inputmode="numeric" />
+        </div>
+        <div class="field student-only">
+          <label for="faculty-st">Faculty</label>
+          <input id="faculty-st" name="faculty" />
+        </div>
+        <div class="field student-only">
+          <label for="program-st">Study Program</label>
+          <input id="program-st" name="study_program" />
+        </div>
+        <div class="field student-only">
+          <label for="generation-st">Student Generation</label>
+          <input id="generation-st" name="student_generation" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label for="pw-st">Password</label>
+          <input id="pw-st" name="password" type="password" autocomplete="new-password" required />
+        </div>
+        <div class="field">
+          <label for="cpw-st">Confirm Password</label>
+          <input id="cpw-st" name="confirm_password" type="password" autocomplete="new-password" required />
+        </div>
+        <div class="actions">
+          <button class="btn-primary" type="submit" id="submit-btn">Register as Student</button>
+        </div>
+        <p class="hint">sudah punya akun? <a href="#">Masuk</a></p>
+      </form>
+
+      <!-- Public panel (shares same form, toggled via JS) -->
+      <form id="panel-public" role="tabpanel" aria-labelledby="tab-public" hidden>
+        <!-- We reuse the same fields minus student specifics -->
+        <div class="field">
+          <label for="name-pb">Full Name</label>
+          <input id="name-pb" name="full_name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email-pb">Email</label>
+          <input id="email-pb" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="pw-pb">Password</label>
+          <input id="pw-pb" name="password" type="password" autocomplete="new-password" required />
+        </div>
+        <div class="field">
+          <label for="cpw-pb">Confirm Password</label>
+          <input id="cpw-pb" name="confirm_password" type="password" autocomplete="new-password" required />
+        </div>
+        <div class="actions">
+          <button class="btn-primary" type="submit">Register as Public Participant</button>
+        </div>
+        <p class="hint">sudah punya akun? <a href="#">Masuk</a></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">Made with ❤ Visily</div>
+  </footer>
+
+  <script>
+    const tabStudent = document.getElementById('tab-student');
+    const tabPublic = document.getElementById('tab-public');
+    const panelStudent = document.getElementById('panel-student');
+    const panelPublic = document.getElementById('panel-public');
+
+    function activate(tab){
+      const isStudent = tab === 'student';
+      tabStudent.classList.toggle('active', isStudent);
+      tabPublic.classList.toggle('active', !isStudent);
+      tabStudent.setAttribute('aria-selected', String(isStudent));
+      tabPublic.setAttribute('aria-selected', String(!isStudent));
+      panelStudent.hidden = !isStudent;
+      panelPublic.hidden = isStudent;
+    }
+
+    tabStudent.addEventListener('click', () => activate('student'));
+    tabPublic.addEventListener('click', () => activate('public'));
+  </script>
+</body>
+</html>

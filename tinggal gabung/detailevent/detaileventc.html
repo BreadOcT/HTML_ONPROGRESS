@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Konferensi Inovasi Digital 2024 — Eventify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f7f8;--card:#ffffff;--ink:#101828;--muted:#667085;--brand:#0ea5e9;--brand-ink:#075985;--ring:rgba(14,165,233,.35);--success:#16a34a;--warning:#f59e0b;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;}
+    a{color:var(--brand);text-decoration:none}
+    .container{max-width:1120px;margin-inline:auto;padding:24px}
+    header{position:sticky;top:0;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eef2f7;z-index:50}
+    .nav{display:flex;align-items:center;gap:16px;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800}
+    .logo-badge{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#f59e0b,#ef4444);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+    .menu{display:flex;gap:18px}
+    .menu a{color:#475467;font-weight:600}
+    .menu a.active{color:var(--brand)}
+    .profile{width:36px;height:36px;border-radius:50%;background:#e5e7eb}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:24px;align-items:start}
+    .hero img{width:100%;height:260px;object-fit:cover;border-radius:16px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e0f2fe;color:#0369a1;padding:6px 10px;border-radius:999px;font-weight:600;font-size:12px}
+    h1{font-size:clamp(24px,3.5vw,44px);line-height:1.15;margin:10px 0 8px}
+    .meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-weight:500}
+    .btn-primary{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:linear-gradient(180deg,#22c55e,#16a34a);color:#fff;font-weight:700;border:0;border-radius:999px;padding:12px 18px;box-shadow:0 6px 20px rgba(34,197,94,.35);cursor:pointer}
+    .btn-primary:focus{outline:2px solid var(--ring)}
+
+    /* Sections */
+    section{margin-top:32px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .card{background:var(--card);border:1px solid #eef2f7;border-radius:14px;padding:18px}
+    .muted{color:var(--muted)}
+    ul.check{padding-left:0;list-style:none;display:grid;gap:8px;margin:12px 0 0}
+    ul.check li{display:flex;gap:10px}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-weight:600;font-size:12px;background:#ecfeff;color:#155e75;border:1px solid #cffafe}
+
+    /* Grid of Details */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .kv{display:grid;grid-template-columns:140px 1fr;gap:8px;margin:6px 0;color:#111827}
+    .kv dt{color:var(--muted)}
+
+    /* Schedule */
+    .schedule{display:grid;gap:12px}
+    .slot{display:flex;gap:12px}
+    .time{width:78px;color:#475467;font-weight:600}
+
+    /* Footer */
+    footer{margin-top:40px;border-top:1px solid #eef2f7;background:#fff}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:18px;padding:26px 0}
+    .fine{color:#98a2b3;font-size:14px}
+
+    /* Buttons row */
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:999px;border:1px solid #e5e7eb;background:#fff;font-weight:600}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .two-col,.grid-2,.footer-grid{grid-template-columns:1fr}
+      .hero img{height:220px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" aria-label="Navigasi utama">
+      <div class="logo"><span class="logo-badge" aria-hidden>★</span> <span>logo</span></div>
+      <nav class="menu" aria-label="Menu">
+        <a href="#">Beranda</a>
+        <a href="#" class="active">Event</a>
+        <a href="#">Komunitas</a>
+        <a href="#">Bantuan</a>
+      </nav>
+      <div class="profile" aria-hidden></div>
+    </div>
+  </header>
+
+  <main class="container" id="content">
+    <!-- Hero -->
+    <div class="hero" aria-labelledby="judul-event">
+      <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1400&auto=format&fit=crop" alt="Suasana panggung konferensi" />
+      <div>
+        <span class="eyebrow">Teknologi</span>
+        <h1 id="judul-event">Konferensi Inovasi Digital 2024: Membangun Masa Depan Teknologi</h1>
+        <div class="meta" aria-label="Detail singkat">
+          <span>25–27 Oktober 2024</span>
+          <span>•</span>
+          <span>Pusat Konvensi Jakarta</span>
+        </div>
+        <button class="btn-primary" type="button">Daftar Sekarang</button>
+      </div>
+    </div>
+
+    <!-- Tentang Event -->
+    <section aria-labelledby="tentang">
+      <h2 id="tentang">Tentang Event Ini</h2>
+      <p class="muted">Konferensi Inovasi Digital 2024 adalah ajang tahunan yang mempertemukan para ahli, profesional, dan penggemar teknologi dari seluruh dunia. Tahun ini, kami fokus pada bagaimana inovasi digital dapat memecahkan tantangan global—mulai dari keberlanjutan lingkungan hingga peningkatan kualitas hidup. Sesi-sesi akan mencakup AI generatif, keamanan siber, komputasi awan, dan transformasi digital di berbagai sektor.</p>
+      <p>Peserta akan mendapatkan kesempatan untuk:</p>
+      <ul class="check" aria-label="Manfaat">
+        <li><span>✅</span><span>Mendengar langsung dari para pemimpin industri dan visioner teknologi.</span></li>
+        <li><span>✅</span><span>Berpartisipasi dalam workshop interaktif dan studi kasus praktis.</span></li>
+        <li><span>✅</span><span>Membangun jaringan profesional dengan sesama peserta dan pembicara.</span></li>
+        <li><span>✅</span><span>Mengeksplorasi teknologi terbaru dan tren inovasi sosial.</span></li>
+      </ul>
+    </section>
+
+    <!-- Detail & Harga -->
+    <section class="grid-2" aria-label="Detail dan Harga">
+      <div class="card" aria-labelledby="detail-event">
+        <h3 id="detail-event">Detail Event</h3>
+        <dl class="kv">
+          <dt>Kategori:</dt><dd><span class="badge">Teknologi</span></dd>
+          <dt>Status:</dt><dd><span class="badge" style="background:#f0fdf4;color:#166534;border-color:#bbf7d0">Berlangsung</span></dd>
+          <dt>Kuota Peserta:</dt><dd>Tersisa 350 kursi</dd>
+          <dt>Pendaftaran:</dt><dd>Telah mendaftar: 250</dd>
+        </dl>
+      </div>
+
+      <div class="card" aria-labelledby="harga-pembayaran">
+        <h3 id="harga-pembayaran">Rincian Harga & Pembayaran</h3>
+        <p><strong>Harga Tiket: Rp 75.000</strong></p>
+        <p class="muted">Metode Pembayaran:</p>
+        <ul>
+          <li>Transfer Bank (BCA, Mandiri, BRI)</li>
+          <li>Kartu Kredit (Visa, Mastercard)</li>
+          <li>E-wallet (GoPay, OVO, DANA)</li>
+        </ul>
+        <p class="muted">Pembayaran aman terenkripsi.</p>
+      </div>
+    </section>
+
+    <!-- Lokasi & Jadwal -->
+    <section class="grid-2" aria-label="Lokasi dan Jadwal">
+      <div class="card" aria-labelledby="lokasi">
+        <h3 id="lokasi">Lokasi Event</h3>
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop" alt="Ilustrasi badge peserta" style="width:100%;height:220px;object-fit:cover;border-radius:12px" />
+        <p class="muted" style="margin-top:8px">Pusat Konvensi Jakarta, Jl. Jend. Gatot Subroto No.1, Jakarta Pusat</p>
+      </div>
+
+      <div class="card" aria-labelledby="jadwal">
+        <h3 id="jadwal">Jadwal Acara</h3>
+        <h4 class="muted">Sesi 1: Pembukaan & Sesi Utama</h4>
+        <div class="schedule" role="list">
+          <div class="slot" role="listitem"><div class="time">09:00–10:00</div><div>Registrasi & Pembukaan</div></div>
+          <div class="slot" role="listitem"><div class="time">10:00–11:30</div><div>Keynote: Masa Depan AI Generatif</div></div>
+          <div class="slot" role="listitem"><div class="time">11:30–12:30</div><div>Panel: Transformasi Digital di Industri</div></div>
+          <div class="slot" role="listitem"><div class="time">12:30–13:30</div><div>Makan Siang</div></div>
+          <div class="slot" role="listitem"><div class="time">13:30–15:00</div><div>Keamanan Siber untuk Perusahaan</div></div>
+          <div class="slot" role="listitem"><div class="time">15:00–16:30</div><div>Praktik Terbaik AI Cloud Computing untuk Skala Besar</div></div>
+        </div>
+        <h4 class="muted" style="margin-top:14px">Sesi 2: Workshop & Studi Kasus</h4>
+      </div>
+    </section>
+
+    <section class="actions" aria-label="Aksi">
+      <button class="btn" type="button">↗ Bagikan</button>
+      <button class="btn" type="button">＋ Tambah ke Kalender</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo"><span class="logo-badge" aria-hidden>★</span> <span>logo</span></div>
+        <p class="muted" style="margin:10px 0 0">Platform terdepan untuk menemukan dan mengelola acara terbaik di kota Anda.</p>
+      </div>
+      <div>
+        <h4>Produk</h4>
+        <ul class="muted">
+          <li>Ringkasan</li>
+          <li>Harga</li>
+          <li>Integrasi</li>
+          <li>Tutorial</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Perusahaan</h4>
+        <ul class="muted">
+          <li>Tentang Kami</li>
+          <li>Karir</li>
+          <li>Kontak</li>
+          <li>Kemitraan</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sumber Daya</h4>
+        <ul class="muted">
+          <li>Blog</li>
+          <li>Pusat Bantuan</li>
+          <li>Dokumentasi</li>
+          <li>Komunitas</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul class="muted">
+          <li>Kebijakan Privasi</li>
+          <li>Ketentuan Layanan</li>
+          <li>Lisensi</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container fine">© 2024 Eventify. Semua hak dilindungi undang-undang. Dibuat untuk demo.</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komentar Diterima! - SertifikatPro</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat ikon Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Menggunakan font Inter sebagai fallback */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Konten Utama -->
+    <main class="flex-grow flex items-center justify-center py-16 px-4">
+        <div class="max-w-lg w-full text-center">
+            
+            <!-- Ikon Ceklis -->
+            <div class="mb-6">
+                <i class="ph-fill ph-check-circle text-7xl text-green-500"></i>
+            </div>
+            
+            <!-- Judul -->
+            <h1 class="text-3xl font-bold text-gray-900 mb-4">
+                Komentar Diterima!
+            </h1>
+            
+            <!-- Teks Deskripsi -->
+            <p class="text-gray-700 text-lg mb-2">
+                Terima kasih atas tanggapan Anda. Sertifikat Anda sudah siap untuk diunduh.
+            </p>
+            <p class="text-gray-600 text-sm mb-10">
+                Jika ada kendala dalam pengunduhan, silakan hubungi tim dukungan kami.
+            </p>
+            
+            <!-- Gambar Placeholder -->
+            <div class="mb-10 rounded-lg overflow-hidden shadow-lg max-w-md mx-auto">
+                <img src="https://placehold.co/600x350/6b7280/ffffff?text=Pratinjau+Gambar" 
+                     alt="Placeholder gambar arsitektur" 
+                     class="w-full h-auto object-cover">
+            </div>
+            
+            <!-- Tombol Unduh -->
+            <a href="#" 
+               download="Sertifikat_Konferensi.pdf"
+               class="inline-flex items-center justify-center px-10 py-3 bg-amber-700 text-white font-semibold rounded-lg shadow-md hover:bg-amber-800 transition-colors text-lg focus:outline-none focus:ring-2 focus:ring-amber-700 focus:ring-offset-2">
+                <i class="ph ph-download-simple text-xl mr-3"></i>
+                Unduh Sertifikat PDF
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full">
+        <!-- Garis Pemisah & Copyright -->
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="border-t border-gray-300 pt-4 pb-4">
+                <p class="text-sm text-gray-500">
+                    &copy; 2024 Aplikasi Sertifikat. Hak cipta dilindungi undang-undang.
+                </p>
+            </div>
+        </div>
+        <!-- Watermark Visily -->
+        <div class="w-full bg-gray-200 p-2 text-left text-sm text-gray-600 px-4 md:px-8">
+             Made with <span class="font-bold text-blue-600">Visily</span>
+        </div>
+    </footer>
+
+</body>
+</html>

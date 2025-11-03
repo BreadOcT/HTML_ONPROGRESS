@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventFlow - Riwayat Event</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFBEB; /* bg-yellow-50 */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white/90 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 lg:px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-900">
+                <i class="fas fa-bolt text-yellow-500"></i> Event<span class="font-normal">Flow</span>
+            </div>
+            <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+                <a href="#" class="text-gray-600 hover:text-yellow-500">Beranda</a>
+                <a href="#" class="text-gray-600 hover:text-yellow-500">Acara Mendatang</a>
+                <a href="#" class="text-gray-600 hover:text-yellow-500">Galeri</a>
+                <a href="#" class="text-gray-600 hover:text-yellow-500">Kontak</a>
+            </div>
+            <a href="#" class="hidden lg:inline-block bg-gray-800 hover:bg-gray-900 text-white font-semibold py-2 px-5 rounded-lg transition duration-300 text-sm">Jelajahi Sekarang</a>
+            <div class="lg:hidden">
+                <button class="text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 lg:px-6 py-12">
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Event Details -->
+            <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-lg">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/3">
+                        <!--  -->
+                        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=2070&auto=format&fit=crop" alt="Konferensi Inovasi Digital" class="rounded-xl object-cover h-full w-full">
+                    </div>
+                    <div class="md:w-2/3">
+                        <h1 class="text-3xl lg:text-4xl font-extrabold text-gray-900 mb-3">Konferensi Inovasi Digital 2024</h1>
+                        <p class="text-yellow-600 font-semibold mb-4">17-19 Mei 2024</p>
+                        <p class="text-gray-600 leading-relaxed">
+                            Konferensi Inovasi Digital 2024 adalah acara puncak yang mempertemukan para pemimpin industri, inovator teknologi, dan talenta muda untuk menjelajahi masa depan digital. Kami membahas tren terkini, teknologi disruptif, dan strategi transformatif yang membentuk lanskap bisnis global.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Gallery Section -->
+                <div class="mt-12">
+                    <h2 class="text-2xl font-bold mb-4">Galeri Event</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop" alt="Gallery Image 1" class="rounded-lg object-cover h-40 w-full">
+                        <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=2012&auto=format&fit=crop" alt="Gallery Image 2" class="rounded-lg object-cover h-40 w-full">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=2070&auto=format&fit=crop" alt="Gallery Image 3" class="rounded-lg object-cover h-40 w-full">
+                        <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?q=80&w=2070&auto=format&fit=crop" alt="Gallery Image 4" class="rounded-lg object-cover h-40 w-full">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop" alt="Gallery Image 5" class="rounded-lg object-cover h-40 w-full">
+                        <img src="https://images.unsplash.com/photo-1529070412935-6f21c580637b?q=80&w=2070&auto=format&fit=crop" alt="Gallery Image 6" class="rounded-lg object-cover h-40 w-full">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Video & Comments -->
+            <div class="space-y-8">
+                <!-- Video Highlight -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4">Sorotan Video</h3>
+                    <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden mb-4">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full"></iframe>
+                    </div>
+                    <a href="#" class="w-full text-center bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 block text-sm">
+                        <i class="fab fa-youtube mr-2"></i>Tonton Video Lengkap
+                    </a>
+                </div>
+
+                <!-- Comments Section -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <h3 class="text-xl font-bold mb-4">Komentar Peserta</h3>
+                    <div class="space-y-4">
+                        <!-- Comment 1 -->
+                        <div class="flex items-start space-x-3">
+                            <img src="https://i.pravatar.cc/40?u=ani" alt="Ani Suryani" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-sm">Ani Suryani <span class="text-gray-500 font-normal text-xs ml-1">2 jam yang lalu</span></p>
+                                <p class="text-sm text-gray-700">Acara yang sangat inspiratif! Saya mendapatkan banyak wawasan baru tentang AI.</p>
+                            </div>
+                        </div>
+                         <!-- Comment 2 -->
+                        <div class="flex items-start space-x-3">
+                            <img src="https://i.pravatar.cc/40?u=budi" alt="Budi Santoso" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-sm">Budi Santoso <span class="text-gray-500 font-normal text-xs ml-1">1 hari yang lalu</span></p>
+                                <p class="text-sm text-gray-700">Organisasi acaranya luar biasa, pembicara sangat berbobot. Tidak sabar menunggu tahun depan!</p>
+                            </div>
+                        </div>
+                        <!-- Comment 3 -->
+                        <div class="flex items-start space-x-3">
+                            <img src="https://i.pravatar.cc/40?u=citra" alt="Citra Dewi" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-sm">Citra Dewi <span class="text-gray-500 font-normal text-xs ml-1">3 hari yang lalu</span></p>
+                                <p class="text-sm text-gray-700">Lokakarya interaktifnya sangat membantu. Saya bisa langsung mencoba teknologi terbaru.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+                <div class="col-span-2 md:col-span-1">
+                     <h3 class="text-2xl font-bold"><i class="fas fa-bolt text-yellow-500"></i> Event<span class="font-normal">Flow</span></h3>
+                    <p class="text-gray-400 mt-4 text-sm">Masa Depan Acara Dimulai di Sini.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Tentang Kami</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tim</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Karir</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Mitra</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Dukungan</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Pusat Bantuan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Sumber Daya</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Studi Kasus</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Unduhan</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2 md:col-span-1 bg-yellow-400 text-gray-900 p-6 rounded-lg">
+                    <h4 class="font-bold">Siap untuk Acara Berikutnya?</h4>
+                    <a href="#" class="mt-2 font-semibold inline-block hover:underline">Jelajahi Sekarang &rarr;</a>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-6 text-sm text-gray-500 text-center">
+                <p>© 2025 EventFlow. Hak Cipta Dilindungi Undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+

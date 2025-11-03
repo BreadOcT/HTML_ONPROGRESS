@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Konferensi Inovasi Digital 2024</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f7f8;           /* latar belakang halus */
+      --surface:#ffffff;      /* kartu */
+      --ink:#0f172a;          /* teks utama */
+      --muted:#475569;        /* teks sekunder */
+      --brand:#14b8a6;        /* aksen hijau kebiruan */
+      --accent:#ffe2a8;       /* blok sorotan lembut */
+      --primary:#f59e0b;      /* tombol CTA oranye */
+      --ring:rgba(20,184,166,.35);
+      --radius:18px;
+      --shadow:0 10px 30px rgba(2,8,23,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.65;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ---------- NAV ---------- */
+    .nav{
+      position:sticky;top:0;z-index:40;
+      background:var(--surface);
+      box-shadow:0 1px 0 rgba(2,8,23,.06);
+    }
+    .nav-inner{
+      max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:24px;
+      padding:14px 20px;
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand-logo{width:26px;height:26px;border-radius:8px;background:var(--brand)}
+    .nav-links{margin-left:auto;display:flex;gap:28px;color:var(--muted)}
+    .nav-links a{font-weight:500}
+    .nav-links a:hover{color:var(--ink)}
+
+    /* ---------- HERO ---------- */
+    .hero{
+      background:var(--accent);
+      padding:36px 20px 24px;
+    }
+    .hero-inner{max-width:1120px;margin:0 auto;display:grid;gap:28px;grid-template-columns:1.1fr .9fr;align-items:center}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:#111827;font-weight:600}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+    h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:8px 0 10px}
+    .date{display:flex;align-items:center;gap:10px;color:#111827;font-weight:600;opacity:.9}
+    .desc{color:#111827;opacity:.85;max-width:58ch}
+    .hero-media{border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+
+    /* ---------- SECTION WRAPPER ---------- */
+    .section{max-width:1120px;margin:26px auto;padding:0 20px}
+    .card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+    /* ---------- GALLERY ---------- */
+    .grid{
+      display:grid;gap:16px;
+      grid-template-columns:repeat(6,1fr);
+      grid-auto-rows:170px;
+    }
+    .tile{position:relative;border-radius:14px;overflow:hidden;background:#e5e7eb}
+    .tile img{width:100%;height:100%;object-fit:cover}
+    .tile.tall{grid-row:span 2}
+    .tile.wide{grid-column:span 3}
+    .tile.half{grid-column:span 3}
+
+    /* ---------- VIDEO ---------- */
+    .video{
+      display:grid;gap:18px;grid-template-columns:1fr;
+      padding:18px;border-radius:var(--radius);
+      background:var(--surface);
+      box-shadow:var(--shadow);
+    }
+    .video .frame{border-radius:12px;overflow:hidden}
+    .video .cta{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--brand)}
+    .video .cta svg{width:18px;height:18px}
+
+    /* ---------- COMMENTS ---------- */
+    .comments{padding:18px}
+    .comment{display:grid;grid-template-columns:48px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid #eef2f7}
+    .comment:last-child{border-bottom:0}
+    .avatar{width:48px;height:48px;border-radius:50%;object-fit:cover}
+    .name{font-weight:600}
+    .role{color:var(--muted);font-size:.925rem}
+    .bubble{color:#0b1220}
+
+    /* ---------- FOOTER ---------- */
+    .footer{background:var(--surface);margin-top:36px;border-top:1px solid #eef2f7}
+    .footer-inner{max-width:1120px;margin:0 auto;padding:30px 20px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.2fr;gap:24px;align-items:start}
+    .footer h4{margin:0 0 8px;font-size:1rem}
+    .footer a{display:block;color:var(--muted);margin:6px 0}
+    .cta-box{background:linear-gradient(180deg,#fff, #fdf6e7);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+    .cta-title{font-weight:700;margin:0 0 6px}
+    .cta-btn{margin-top:10px;display:inline-block;background:var(--primary);color:#111827;font-weight:700;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(245,158,11,.35)}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 950px){
+      .hero-inner{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+      .tile.wide,.tile.half{grid-column:span 2}
+      .footer-inner{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 560px){
+      .grid{grid-auto-rows:130px}
+      .footer-inner{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav" role="navigation" aria-label="Navigasi utama">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-logo" aria-hidden="true"></span>
+        EventFlow
+      </a>
+      <nav class="nav-links">
+        <a href="#">Beranda</a>
+        <a href="#acara">Acara Mendatang</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span>EventFlow</span></div>
+        <h1>Konferensi Inovasi Digital 2024</h1>
+        <div class="date">17 – 19 Mei 2024</div>
+        <p class="desc">Konferensi Inovasi Digital 2024 adalah acara puncak yang mempertemukan para pemimpin industri, inovator teknologi, dan talenta muda untuk menjelajahi masa depan dunia digital. Kami membahas tren terkini, teknologi disruptif, dan strategi transformasional yang membentuk lanskap bisnis global. Acara ini menampilkan sesi pleno inspiratif, lokakarya interaktif, dan peluang jejaring yang tak ternilai, mendorong kolaborasi dan pertumbuhan di era digital.</p>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1600&auto=format&fit=crop" alt="Suasana konferensi" />
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section id="galeri" class="section">
+    <h2 style="margin:4px 0 14px">Galeri Event</h2>
+    <div class="grid">
+      <figure class="tile wide"><img src="https://images.unsplash.com/photo-1460899960812-f6ee1ecaf117?q=80&w=1500&auto=format&fit=crop" alt="Panggung konferensi" /></figure>
+      <figure class="tile"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Penonton acara" /></figure>
+      <figure class="tile"><img src="https://images.unsplash.com/photo-1529336953121-ad5a0d43d0d2?q=80&w=1200&auto=format&fit=crop" alt="Networking" /></figure>
+      <figure class="tile half"><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1500&auto=format&fit=crop" alt="Pameran teknologi" /></figure>
+      <figure class="tile"><img src="https://images.unsplash.com/photo-1518600506278-4e8ef466b810?q=80&w=1200&auto=format&fit=crop" alt="Pembicara" /></figure>
+      <figure class="tile"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?q=80&w=1200&auto=format&fit=crop" alt="Diskusi panel" /></figure>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="section">
+    <div class="video">
+      <div class="frame">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1600&auto=format&fit=crop" alt="Sorotan video konferensi" />
+      </div>
+      <a class="cta" href="https://www.youtube.com" target="_blank" rel="noopener">
+        <!-- link icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3h7v7h-2V6.414l-9.293 9.293-1.414-1.414L17.586 5H14V3z"/><path d="M5 5h5V3H3v7h2V5z"/><path d="M19 19h-5v2h7v-7h-2v5z"/><path d="M5 19v-5H3v7h7v-2H5z"/></svg>
+        Tonton Video Lengkap di YouTube
+      </a>
+    </div>
+  </section>
+
+  <!-- KOMENTAR PESERTA -->
+  <section class="section card">
+    <div class="comments">
+      <h3 style="margin:2px 0 8px">Komentar Peserta</h3>
+      <article class="comment">
+        <img class="avatar" src="https://i.pravatar.cc/96?img=47" alt="Foto Ani Suryani" />
+        <div>
+          <div class="name">Ani Suryani</div>
+          <div class="bubble">Acara yang sangat inspiratif! Saya mendapatkan banyak wawasan baru tentang AI.</div>
+        </div>
+      </article>
+      <article class="comment">
+        <img class="avatar" src="https://i.pravatar.cc/96?img=12" alt="Foto Budi Santoso" />
+        <div>
+          <div class="name">Budi Santoso</div>
+          <div class="bubble">Organisasi acaranya sangat bagus, pembicara sangat berbobot. Tidak sabar menunggu tahun depan!</div>
+        </div>
+      </article>
+      <article class="comment">
+        <img class="avatar" src="https://i.pravatar.cc/96?img=30" alt="Foto Citra Dewi" />
+        <div>
+          <div class="name">Citra Dewi</div>
+          <div class="bubble">Lokakarya interaktifnya makin membantu. Saya bisa langsung mencoba teknologi terbaru.</div>
+        </div>
+      </article>
+      <article class="comment">
+        <img class="avatar" src="https://i.pravatar.cc/96?img=5" alt="Foto Dito Pramono" />
+        <div>
+          <div class="name">Dito Pramono</div>
+          <div class="bubble">Kesempatan networking yang bagus. Berhasil bertemu banyak orang penting di industri.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="kontak">
+    <div class="footer-inner">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:8px">
+          <span class="brand-logo" aria-hidden="true"></span>
+          Masa Depan Acara Dimulai di Sini
+        </div>
+        <div style="color:var(--muted)">© 2024 EventFlow. Hak Cipta Dilindungi undang-undang.</div>
+      </div>
+      <div>
+        <h4>Tentang Kami</h4>
+        <a href="#">Tim</a>
+        <a href="#">Karir</a>
+        <a href="#">Mitra</a>
+      </div>
+      <div>
+        <h4>Dukungan</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Pusat Bantuan</a>
+      </div>
+      <div>
+        <h4>Sumber Daya</h4>
+        <a href="#">Blog</a>
+        <a href="#">Studi Kasus</a>
+        <a href="#">Unduh</a>
+      </div>
+      <div class="cta-box">
+        <div class="cta-title">Siap untuk Acara Berikutnya?</div>
+        <div style="color:var(--muted)">Gabung dan dapatkan info terbaru agenda mendatang.</div>
+        <a class="cta-btn" href="#">Daftar Sekarang</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EventKu — Halaman Utama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#ff8a00; /* aksen oranye */
+      --text:#1f2937; /* gray-800 */
+      --muted:#6b7280; /* gray-500 */
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --ring:rgba(255,138,0,.25);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Noto Sans,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;border-radius:12px}
+    .container{width:min(1200px, 100% - 32px);margin-inline:auto}
+    header{background:#fff;border-bottom:1px solid #eef0f4;position:sticky;top:0;z-index:30}
+    .nav{display:flex;align-items:center;gap:24px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#111827}
+    .brand .dot{width:10px;height:10px;background:var(--brand);border-radius:50%}
+    .nav a{color:#374151;font-weight:600}
+    .nav .grow{flex:1}
+    .search{max-width:460px;flex:1;position:relative}
+    .search input{width:100%;padding:12px 42px 12px 14px;border:1px solid #e5e7eb;border-radius:12px;background:#f9fafb}
+    .search svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);opacity:.6}
+
+    /* Hero */
+    .hero{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.55)), url('https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1470&auto=format&fit=crop');background-size:cover;background-position:center;margin:24px 0}
+    .hero-inner{padding:72px 28px;text-align:center;color:#fff}
+    .hero h1{margin:0 auto;max-width:850px;font-size:clamp(28px, 4vw, 44px);line-height:1.1;font-weight:800}
+    .hero p{max-width:760px;margin:14px auto 28px;color:#e5e7eb;font-size:clamp(14px,1.6vw,18px)}
+    .btn{display:inline-flex;align-items:center;gap:10px;background:var(--brand);color:#111827;border:none;padding:14px 20px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px var(--ring)}
+    .btn:hover{filter:brightness(.98)}
+
+    /* Section */
+    section{margin:36px 0}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    h2{font-size:22px;margin:0;font-weight:800}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{padding:8px 14px;border:1px solid #e5e7eb;background:#fff;border-radius:999px;font-weight:600;color:#374151}
+    .tab.active{background:#111827;color:#fff;border-color:#111827}
+    .sort{display:flex;align-items:center;gap:8px}
+    .sort select{padding:10px 12px;border:1px solid #e5e7eb;border-radius:12px;background:#fff}
+
+    /* Cards grid */
+    .grid{display:grid;grid-template-columns:repeat(12, 1fr);gap:18px}
+    .col-4{grid-column:span 4}
+    .col-6{grid-column:span 6}
+    .col-3{grid-column:span 3}
+    @media (max-width: 990px){.col-4,.col-6,.col-3{grid-column:span 6}}
+    @media (max-width: 640px){.col-4,.col-6,.col-3{grid-column:span 12}}
+
+    .card{background:var(--card);border:1px solid #eef0f4;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+    .card-body{padding:14px}
+    .kecil{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+    .title{font-weight:800;margin:6px 0 10px}
+    .meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+    .meta svg{opacity:.7}
+    .price{margin-top:12px;font-weight:800}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:700;font-size:12px}
+    .muted-btn{margin-top:10px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:12px;font-weight:700;background:#fff}
+
+    /* Gallery tiles */
+    .tile{background:var(--card);border:1px solid #eef0f4;border-radius:14px;overflow:hidden}
+    .tile .info{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+    .tile .info button{padding:8px 12px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;font-weight:700}
+
+    /* Footer */
+    footer{margin-top:48px;background:#fff;border-top:1px solid #eef0f4}
+    .foot{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:18px;padding:28px 0}
+    .foot h4{margin:0 0 8px;font-size:14px}
+    .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+    .copyright{border-top:1px solid #eef0f4;color:#6b7280;font-size:12px;padding:14px 0}
+
+    .visily{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px dashed #e5e7eb;border-radius:999px}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="EventKu">
+        <span class="dot"></span>
+        <span>EventKu</span>
+      </a>
+      <nav class="hide-mobile">
+        <a href="#">Kategori</a>
+        <a href="#">Event Saya</a>
+        <a href="#">Riwayat</a>
+        <a href="#">Profil</a>
+      </nav>
+      <div class="grow"></div>
+      <div class="search" role="search">
+        <input type="search" placeholder="Cari event…" aria-label="Cari event" />
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </div>
+      <a class="kecil" href="#" aria-label="Masuk">●</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" aria-label="Festival Musik Terbesar">
+      <div class="hero-inner">
+        <h1>Festival Musik Terbesar Tahun Ini: Harmoni Nusantara</h1>
+        <p>Rasakan euforia ribuan penggemar dalam festival musik yang menyatukan berbagai genre dan musisi terbaik dari seluruh Indonesia. Pengalaman tak terlupakan menanti Anda!</p>
+        <button class="btn">Pesan Tiket Sekarang</button>
+      </div>
+    </section>
+
+    <!-- EVENT MENDATANG -->
+    <section>
+      <div class="section-head">
+        <h2>Event Mendatang</h2>
+        <div class="sort">
+          <label for="sort">Urutkan:</label>
+          <select id="sort" aria-label="Urutkan Event">
+            <option>Terbaru</option>
+            <option>Terpopuler</option>
+            <option>Terdekat</option>
+          </select>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Kategori Event">
+        <button class="tab active" role="tab">Populer</button>
+        <button class="tab" role="tab">Teknologi</button>
+        <button class="tab" role="tab">Seni</button>
+        <button class="tab" role="tab">Olahraga</button>
+        <button class="tab" role="tab">Kuliner</button>
+        <button class="tab" role="tab">Musik</button>
+        <button class="tab" role="tab">Challenge</button>
+      </div>
+
+      <div class="grid" style="margin-top:16px">
+        <!-- Card 1 -->
+        <article class="card col-4">
+          <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1470&auto=format&fit=crop" alt="Konferensi inovasi digital" />
+          <div class="card-body">
+            <span class="chip">Teknologi</span>
+            <h3 class="title">Konferensi Inovasi Digital 2024</h3>
+            <div class="meta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 7V3M16 7V3M3 11h18M5 21h14a2 2 0 0 0 2-2V7H3v12a2 2 0 0 0 2 2z"/></svg>
+              <span>10–12 Agustus 2024</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Jakarta Convention Center, Jakarta</span>
+            </div>
+            <div class="price">Rp 500.000</div>
+            <button class="muted-btn">Lihat Detail</button>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card col-4">
+          <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1470&auto=format&fit=crop" alt="Pameran seni kontemporer" />
+          <div class="card-body">
+            <span class="chip" style="background:#ecfeff;color:#155e75">Seni</span>
+            <h3 class="title">Pameran Seni Kontemporer: Ruang Ekspresi</h3>
+            <div class="meta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 7V3M16 7V3M3 11h18M5 21h14a2 2 0 0 0 2-2V7H3v12a2 2 0 0 0 2 2z"/></svg>
+              <span>9–11 November 2024</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Galeri Rupa, Surabaya</span>
+            </div>
+            <div class="price">Gratis</div>
+            <button class="muted-btn">Lihat Detail</button>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card col-4">
+          <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1470&auto=format&fit=crop" alt="Jakarta Marathon" />
+          <div class="card-body">
+            <span class="chip" style="background:#fef3c7;color:#92400e">Olahraga</span>
+            <h3 class="title">Jakarta Marathon: Lari Untuk Kesehatan</h3>
+            <div class="meta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 7V3M16 7V3M3 11h18M5 21h14a2 2 0 0 0 2-2V7H3v12a2 2 0 0 0 2 2z"/></svg>
+              <span>1 Desember 2024</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Monumen Nasional, Jakarta</span>
+            </div>
+            <div class="price">Rp 300.000</div>
+            <button class="muted-btn">Lihat Detail</button>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card col-4">
+          <img src="https://images.unsplash.com/photo-1484980859177-5ac1249fda6f?q=80&w=1470&auto=format&fit=crop" alt="Workshop memasak" />
+          <div class="card-body">
+            <span class="chip" style="background:#fff7ed;color:#9a3412">Kuliner</span>
+            <h3 class="title">Workshop Memasak Internasional: Rahasia Chef</h3>
+            <div class="meta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 7V3M16 7V3M3 11h18M5 21h14a2 2 0 0 0 2-2V7H3v12a2 2 0 0 0 2 2z"/></svg>
+              <span>8 November 2024</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Kota Bandung</span>
+            </div>
+            <div class="price">Rp 750.000</div>
+            <button class="muted-btn">Lihat Detail</button>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card col-4">
+          <img src="https://images.unsplash.com/photo-1520975922193-491fe1f2a11b?q=80&w=1470&auto=format&fit=crop" alt="Konser amal" />
+          <div class="card-body">
+            <span class="chip" style="background:#eefdf3;color:#166534">Musik</span>
+            <h3 class="title">Konser Amal: Suara Untuk Perubahan</h3>
+            <div class="meta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 7V3M16 7V3M3 11h18M5 21h14a2 2 0 0 0 2-2V7H3v12a2 2 0 0 0 2 2z"/></svg>
+              <span>21 Desember 2024</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Kota Yogyakarta</span>
+            </div>
+            <div class="price">Rp 300.000</div>
+            <button class="muted-btn">Lihat Detail</button>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card col-4">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1470&auto=format&fit=crop" alt="Seminar startup" />
+          <div class="card-body">
+            <span class="chip" style="background:#eef2ff;color:#3730a3">Teknologi</span>
+            <h3 class="title">Seminar Startup: Membangun Bisnis Dari Nol</h3>
+            <div class="meta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 7V3M16 7V3M3 11h18M5 21h14a2 2 0 0 0 2-2V7H3v12a2 2 0 0 0 2 2z"/></svg>
+              <span>7 Oktober 2024</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Gedung Serbaguna, Malang</span>
+            </div>
+            <div class="price">Gratis</div>
+            <button class="muted-btn">Lihat Detail</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DOKUMENTASI -->
+    <section>
+      <h2>Dokumentasi Event Selesai</h2>
+      <div class="grid" style="margin-top:16px">
+        <!-- 8 tiles -->
+        <div class="tile col-3">
+          <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1470&auto=format&fit=crop" alt="Sesi pembicara konferensi" />
+          <div class="info"><span>Sesi Pembicara Konferensi Digital</span><button>Lihat</button></div>
+        </div>
+        <div class="tile col-3">
+          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1470&auto=format&fit=crop" alt="Pameran dan instalasi" />
+          <div class="info"><span>Instalasi & Pameran Seni</span><button>Lihat</button></div>
+        </div>
+        <div class="tile col-3">
+          <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1470&auto=format&fit=crop" alt="Garis finish marathon" />
+          <div class="info"><span>Garis Finish Jakarta Marathon</span><button>Lihat</button></div>
+        </div>
+        <div class="tile col-3">
+          <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?q=80&w=1470&auto=format&fit=crop" alt="Demo tools" />
+          <div class="info"><span>Demo Tool Makers</span><button>Lihat</button></div>
+        </div>
+        <div class="tile col-3">
+          <img src="https://images.unsplash.com/photo-1591142130160-5b04f3d46f9c?q=80&w=1470&auto=format&fit=crop" alt="Konser amal" />
+          <div class="info"><span>Momen Puncak Konser Amal</span><button>Lihat</button></div>
+        </div>
+        <div class="tile col-3">
+          <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=1470&auto=format&fit=crop" alt="Diskusi panel" />
+          <div class="info"><span>Diskusi Panel Startup Basics</span><button>Lihat</button></div>
+        </div>
+        <div class="tile col-3">
+          <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1470&auto=format&fit=crop" alt="Panggung utama" />
+          <div class="info"><span>Panggung Utama Harmoni Nusantara</span><button>Lihat</button></div>
+        </div>
+        <div class="tile col-3">
+          <img src="https://images.unsplash.com/photo-1541660789-bc2f1f993a9f?q=80&w=1470&auto=format&fit=crop" alt="Detail karya seni" />
+          <div class="info"><span>Detail Karya Seni Melodion</span><button>Lihat</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERAKHIR DIIKUTI -->
+    <section>
+      <h2>Event yang selesai Anda ikuti baru-baru ini</h2>
+      <div class="grid" style="margin-top:16px">
+        <article class="card col-6">
+          <img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?q=80&w=1470&auto=format&fit=crop" alt="Webinar pengembangan karir" />
+          <div class="card-body">
+            <div class="kecil">Selesai • 02 Maret 2024</div>
+            <h3 class="title">Webinar Pengembangan Karir</h3>
+            <button class="muted-btn">Beri Ulasan</button>
+          </div>
+        </article>
+        <article class="card col-6">
+          <img src="https://images.unsplash.com/photo-1521417531039-94e1312e8bb8?q=80&w=1470&auto=format&fit=crop" alt="Kompetisi sepak bola" />
+          <div class="card-body">
+            <div class="kecil">Selesai • 01 Maret 2024</div>
+            <h3 class="title">Kompetisi Sepak Bola Antar Fakultas</h3>
+            <button class="muted-btn">Unduh Sertifikat</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <div class="brand" style="margin-bottom:8px"><span class="dot"></span><span>EventKu</span></div>
+        <p class="kecil" style="max-width:420px">Platform terdepan untuk menemukan dan mengelola acara terbaik di kota Anda.</p>
+      </div>
+      <div>
+        <h4>Produk</h4>
+        <ul>
+          <li><a href="#">Tiket</a></li>
+          <li><a href="#">Marketplace</a></li>
+          <li><a href="#">Kemitraan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Karier</a></li>
+          <li><a href="#">Kontak</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sumber Daya</h4>
+        <ul>
+          <li><a href="#">Pusat Bantuan</a></li>
+          <li><a href="#">Dokumentasi</a></li>
+          <li><a href="#">Forum Komunitas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Kebijakan Privasi</a></li>
+          <li><a href="#">Syarat & Ketentuan</a></li>
+          <li><a href="#">Lisensi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;padding:0 0 24px">
+      <span class="visily">Made with <strong>Visily</strong></span>
+      <div class="copyright">© 2024 EventKu. Semua hak dilindungi undang-undang.</div>
+    </div>
+  </footer>
+</body>
+</html>

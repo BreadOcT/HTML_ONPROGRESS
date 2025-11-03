@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventify Solutions - Riwayat Event</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+             background-color: #fefce8; /* light yellow */
+        }
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 lg:px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-900">
+                <span class="text-yellow-500">Eventify</span> Solutions
+            </div>
+            <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+                <a href="#" class="text-gray-600 hover:text-yellow-500">Beranda</a>
+                <a href="#" class="text-gray-600 hover:text-yellow-500">Event Mendatang</a>
+                <a href="#" class="text-yellow-500 border-b-2 border-yellow-500 pb-1">Sejarah Event</a>
+                <a href="#" class="text-gray-600 hover:text-yellow-500">Tentang Kami</a>
+                <a href="#" class="text-gray-600 hover:text-yellow-500">Kontak</a>
+            </div>
+            <div class="lg:hidden">
+                <button class="text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg py-20 lg:py-32">
+            <div class="container mx-auto px-4 lg:px-6 flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                        Perjalanan Event yang Menginspirasi
+                    </h1>
+                    <p class="text-gray-600 text-lg mb-8 max-w-xl mx-auto lg:mx-0">
+                        Telusuri kembali momen-momen berharga dari setiap event yang telah kami selenggarakan. Setiap acara adalah kisah yang terekam.
+                    </p>
+                    <a href="#" class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold py-3 px-8 rounded-full transition duration-300 inline-block">
+                        Jelajahi Event Mendatang
+                    </a>
+                </div>
+                <div class="lg:w-1/2">
+                    <div class="bg-white p-4 rounded-2xl shadow-2xl">
+                        <!--  -->
+                        <img src="https://images.unsplash.com/photo-1594411448298-5a7217a4a984?q=80&w=1964&auto=format&fit=crop" alt="Healthy Lifestyle" class="rounded-xl w-full">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Past Events Archive -->
+        <section class="py-16 lg:py-24">
+            <div class="container mx-auto px-4 lg:px-6">
+                <h2 class="text-3xl font-bold text-center mb-12">Arsip Event Selesai</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Event Card 1 -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg flex flex-col">
+                        <div class="relative">
+                            <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=2070&auto=format&fit=crop')"></div>
+                            <span class="absolute top-3 left-3 bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-1 rounded-full">Selesai</span>
+                        </div>
+                        <div class="pt-4 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold">Festival Musik Harmoni Alam</h3>
+                            <p class="text-sm text-gray-500 mt-1 mb-3">22-23 Oktober 2023</p>
+                            <div class="flex items-center text-yellow-500 mb-4">
+                                <i class="fas fa-star"></i><span class="ml-1 font-bold">4.8</span>
+                            </div>
+                            <div class="mt-auto">
+                                <a href="#" class="w-full text-center bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-300 block">Lihat Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Event Card 2 -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg flex flex-col">
+                         <div class="relative">
+                            <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=2070&auto=format&fit=crop')"></div>
+                             <span class="absolute top-3 left-3 bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-1 rounded-full">Selesai</span>
+                        </div>
+                        <div class="pt-4 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold">Konferensi Teknologi Inovasi</h3>
+                            <p class="text-sm text-gray-500 mt-1 mb-3">10 November 2025</p>
+                            <div class="flex items-center text-yellow-500 mb-4">
+                                <i class="fas fa-star"></i><span class="ml-1 font-bold">4.5</span>
+                            </div>
+                             <div class="mt-auto">
+                                <a href="#" class="w-full text-center bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-300 block">Lihat Detail</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Card 3 -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg flex flex-col">
+                         <div class="relative">
+                            <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=2070&auto=format&fit=crop')"></div>
+                             <span class="absolute top-3 left-3 bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-1 rounded-full">Selesai</span>
+                        </div>
+                        <div class="pt-4 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold">Workshop Memasak</h3>
+                            <p class="text-sm text-gray-500 mt-1 mb-3">05 Desember 2023</p>
+                            <div class="flex items-center text-yellow-500 mb-4">
+                                <i class="fas fa-star"></i><span class="ml-1 font-bold">4.7</span>
+                            </div>
+                             <div class="mt-auto">
+                                <a href="#" class="w-full text-center bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-300 block">Lihat Detail</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Card 4 -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg flex flex-col">
+                         <div class="relative">
+                            <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1517252243239-1db45ba25603?q=80&w=1968&auto=format&fit=crop')"></div>
+                             <span class="absolute top-3 left-3 bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-1 rounded-full">Selesai</span>
+                        </div>
+                        <div class="pt-4 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold">Pameran Sains & Edukasi Anak</h3>
+                            <p class="text-sm text-gray-500 mt-1 mb-3">15 Januari 2024</p>
+                            <div class="flex items-center text-yellow-500 mb-4">
+                                <i class="fas fa-star"></i><span class="ml-1 font-bold">4.9</span>
+                            </div>
+                             <div class="mt-auto">
+                                <a href="#" class="w-full text-center bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-300 block">Lihat Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Event Card 5 -->
+                     <div class="bg-white p-4 rounded-xl shadow-lg flex flex-col">
+                         <div class="relative">
+                            <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1587293852726-70cdb15c856a?q=80&w=2070&auto=format&fit=crop')"></div>
+                             <span class="absolute top-3 left-3 bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-1 rounded-full">Selesai</span>
+                        </div>
+                        <div class="pt-4 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold">Lomba Lari Marathon Amal</h3>
+                            <p class="text-sm text-gray-500 mt-1 mb-3">03 Februari 2024</p>
+                            <div class="flex items-center text-yellow-500 mb-4">
+                                <i class="fas fa-star"></i><span class="ml-1 font-bold">4.6</span>
+                            </div>
+                             <div class="mt-auto">
+                                <a href="#" class="w-full text-center bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-300 block">Lihat Detail</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Card 6 -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg flex flex-col">
+                         <div class="relative">
+                            <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1531058020387-3be344556be6?q=80&w=2070&auto=format&fit=crop')"></div>
+                             <span class="absolute top-3 left-3 bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-1 rounded-full">Selesai</span>
+                        </div>
+                        <div class="pt-4 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold">Pameran Seni Kontemporer</h3>
+                            <p class="text-sm text-gray-500 mt-1 mb-3">18 Maret 2024</p>
+                            <div class="flex items-center text-yellow-500 mb-4">
+                                <i class="fas fa-star"></i><span class="ml-1 font-bold">4.7</span>
+                            </div>
+                             <div class="mt-auto">
+                                <a href="#" class="w-full text-center bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-300 block">Lihat Detail</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Card 7 -->
+                     <div class="bg-white p-4 rounded-xl shadow-lg flex flex-col">
+                         <div class="relative">
+                            <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1593305842394-85c899a86a67?q=80&w=2070&auto=format&fit=crop')"></div>
+                             <span class="absolute top-3 left-3 bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-1 rounded-full">Selesai</span>
+                        </div>
+                        <div class="pt-4 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold">Festival Game Inovasi Virtual</h3>
+                            <p class="text-sm text-gray-500 mt-1 mb-3">01 April 2024</p>
+                            <div class="flex items-center text-yellow-500 mb-4">
+                                <i class="fas fa-star"></i><span class="ml-1 font-bold">4.8</span>
+                            </div>
+                             <div class="mt-auto">
+                                <a href="#" class="w-full text-center bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-300 block">Lihat Detail</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Card 8 -->
+                     <div class="bg-white p-4 rounded-xl shadow-lg flex flex-col">
+                         <div class="relative">
+                            <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2070&auto=format&fit=crop')"></div>
+                             <span class="absolute top-3 left-3 bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-1 rounded-full">Selesai</span>
+                        </div>
+                        <div class="pt-4 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold">Parade Balon Udara Fantasi</h3>
+                            <p class="text-sm text-gray-500 mt-1 mb-3">12 Mei 2024</p>
+                            <div class="flex items-center text-yellow-500 mb-4">
+                                <i class="fas fa-star"></i><span class="ml-1 font-bold">4.9</span>
+                            </div>
+                             <div class="mt-auto">
+                                <a href="#" class="w-full text-center bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-300 block">Lihat Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+                <div class="col-span-2 md:col-span-1">
+                     <h3 class="text-xl font-bold"><span class="text-yellow-400">Eventify</span></h3>
+                    <p class="text-gray-400 mt-4 text-sm">Platform terkemuka untuk event dan pengalaman yang tak terlupakan.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Produk</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Fitur</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Harga</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Integrasi</a></li>
+                         <li><a href="#" class="text-gray-400 hover:text-white">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Perusahaan</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tentang</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Karir</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Sumber Daya</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Dokumentasi</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Dukungan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">API</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="font-semibold">Legal</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privasi</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Ketentuan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Lisensi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-6 text-sm text-gray-500 text-center">
+                <p>© 2025 Eventify. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+

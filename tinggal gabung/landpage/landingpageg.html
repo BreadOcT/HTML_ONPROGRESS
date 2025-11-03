@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventFlow Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero {
+             background-image: url('https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=2070&auto=format&fit=crop'); /* Gambar konser yang lebih baik */
+        }
+        .about-image {
+            background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop');
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-900">
+                <span class="text-orange-500">Event</span>Flow
+            </div>
+            <ul class="hidden md:flex items-center space-x-8">
+                <li><a href="#" class="text-gray-600 hover:text-orange-500 font-medium">Home</a></li>
+                <li><a href="#" class="text-gray-600 hover:text-orange-500 font-medium">Features</a></li>
+                <li><a href="#" class="text-gray-600 hover:text-orange-500 font-medium">Pricing</a></li>
+                <li><a href="#" class="text-gray-600 hover:text-orange-500 font-medium">Testimonials</a></li>
+                <li><a href="#" class="text-gray-600 hover:text-orange-500 font-medium">Contact</a></li>
+            </ul>
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#" class="text-gray-600 hover:text-orange-500 font-medium">Login</a>
+                <a href="#" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-300">Sign up</a>
+            </div>
+            <div class="md:hidden">
+                <button class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero relative h-[60vh] bg-cover bg-center">
+            <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+            <div class="relative container mx-auto px-6 h-full flex flex-col justify-end pb-16">
+                <h1 class="text-white text-4xl md:text-5xl font-bold leading-tight">
+                    Konser Musik Kampus: Harmoni Senja
+                </h1>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-4">Jelajahi Berbagai Kategori Acara</h2>
+                <p class="text-gray-600 mb-10 max-w-2xl mx-auto">Temukan acara yang paling sesuai dengan minat Anda dari berbagai pilihan kategori yang kami sediakan.</p>
+                <button class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-lg transition duration-300 mb-16">
+                    Daftar Sekarang
+                </button>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                         <div class="text-3xl text-orange-500 mb-4">🎵</div>
+                        <h3 class="text-xl font-semibold mb-2">Music & Entertainment</h3>
+                        <p class="text-gray-600">Konser, pertunjukan seni, festival, dan berbagai hiburan yang tak terlupakan.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-3xl text-orange-500 mb-4">💻</div>
+                        <h3 class="text-xl font-semibold mb-2">Tech & Startup</h3>
+                        <p class="text-gray-600">Seminar teknologi, hackathon, workshop coding, dan inovasi startup terkini.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-3xl text-orange-500 mb-4">🧘‍♀️</div>
+                        <h3 class="text-xl font-semibold mb-2">Lifestyle & Health</h3>
+                        <p class="text-gray-600">Yoga, pameran travel, show kesehatan, dan petualangan kuliner menanti Anda.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                         <div class="text-3xl text-orange-500 mb-4">🎓</div>
+                        <h3 class="text-xl font-semibold mb-2">Education & Workshop</h3>
+                        <p class="text-gray-600">Pelatihan soft skill, seminar akademik, kursus singkat, dan lokakarya interaktif.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12">Don't Miss Out: Upcoming Events</h2>
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <!-- Calendar -->
+                    <div class="lg:w-1/2 bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-semibold mb-4">Event Calendar</h3>
+                        <div class="flex justify-between items-center mb-4">
+                            <button class="text-gray-600">&lt;</button>
+                            <h4 class="font-bold text-lg">October 2025</h4>
+                            <button class="text-gray-600">&gt;</button>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2 text-center text-sm">
+                            <div class="font-semibold text-gray-500">SUN</div>
+                            <div class="font-semibold text-gray-500">MON</div>
+                            <div class="font-semibold text-gray-500">TUE</div>
+                            <div class="font-semibold text-gray-500">WED</div>
+                            <div class="font-semibold text-gray-500">THU</div>
+                            <div class="font-semibold text-gray-500">FRI</div>
+                            <div class="font-semibold text-gray-500">SAT</div>
+                            
+                            <div class="text-gray-400">28</div>
+                            <div class="text-gray-400">29</div>
+                            <div class="text-gray-400">30</div>
+                            <div>1</div>
+                            <div>2</div>
+                            <div>3</div>
+                            <div class="relative"><div class="absolute inset-0 bg-orange-100 rounded-full -z-10"></div>4</div>
+                            <div>5</div>
+                            <div>6</div>
+                            <div>7</div>
+                            <div>8</div>
+                            <div class="relative"><div class="absolute inset-0 bg-orange-100 rounded-full -z-10"></div>9</div>
+                            <div>10</div>
+                            <div>11</div>
+                            <div>12</div>
+                            <div>13</div>
+                            <div>14</div>
+                            <div>15</div>
+                            <div>16</div>
+                            <div>17</div>
+                            <div>18</div>
+                            <div>19</div>
+                            <div class="relative"><div class="absolute inset-0 bg-orange-500 text-white rounded-full -z-10"></div>20</div>
+                            <div>21</div>
+                            <div class="relative"><div class="absolute inset-0 bg-orange-100 rounded-full -z-10"></div>22</div>
+                            <div>23</div>
+                            <div>24</div>
+                            <div>25</div>
+                            <div>26</div>
+                            <div>27</div>
+                            <div>28</div>
+                            <div>29</div>
+                            <div>30</div>
+                            <div>31</div>
+                        </div>
+                    </div>
+                    <!-- Event Details -->
+                    <div class="lg:w-1/2">
+                         <h3 class="text-xl font-semibold mb-4">Event Details</h3>
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-lg shadow-md flex items-center space-x-4">
+                                <div class="text-center bg-gray-100 p-3 rounded-lg w-20">
+                                    <p class="text-3xl font-bold text-orange-500">28</p>
+                                    <p class="text-xs text-gray-500 font-semibold">OCT</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Marketing Masterclass</h4>
+                                    <p class="text-sm text-gray-600">10:00 AM - 1:00 PM, Online Webinar</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-md flex items-center space-x-4">
+                                <div class="text-center bg-gray-100 p-3 rounded-lg w-20">
+                                    <p class="text-3xl font-bold text-orange-500">05</p>
+                                    <p class="text-xs text-gray-500 font-semibold">NOV</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Developer Meetup</h4>
+                                    <p class="text-sm text-gray-600">1:00 PM - 5:00 PM, City Convention Center</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-md flex items-center space-x-4">
+                                <div class="text-center bg-gray-100 p-3 rounded-lg w-20">
+                                    <p class="text-3xl font-bold text-orange-500">20</p>
+                                    <p class="text-xs text-gray-500 font-semibold">NOV</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Wellness Workshop</h4>
+                                    <p class="text-sm text-gray-600">2:00 PM - 4:00 PM, Bojongsoang Studio</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/2">
+                        <div class="about-image w-full h-80 bg-cover bg-center rounded-lg shadow-lg">
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <h3 class="font-bold text-orange-500 mb-2">Tentang Kami</h3>
+                        <h2 class="text-3xl font-bold mb-4">Misi Kami</h2>
+                        <p class="text-gray-600 mb-6">EventFlow hadir sebagai platform terdepan untuk menghubungkan Anda dengan berbagai acara menarik di seluruh Indonesia. Misi kami adalah memudahkan Anda menemukan, mendaftar, dan berpartisipasi dalam event yang sesuai dengan minat dan kebutuhan Anda.</p>
+                        <h3 class="text-xl font-semibold mb-4">Mengapa Memilih EventFlow?</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✔</span>
+                                <span class="text-gray-700"><strong>Pilihan Acara Terlengkap:</strong> Dari konser hingga workshop, temukan semuanya di sini.</span>
+                            </li>
+                             <li class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✔</span>
+                                <span class="text-gray-700"><strong>Komunitas Aktif & Terhubung:</strong> Bergabunglah dengan ribuan pencinta acara lainnya.</span>
+                            </li>
+                             <li class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✔</span>
+                                <span class="text-gray-700"><strong>Pengalaman Pengguna Terbaik:</strong> Antarmuka yang mudah dan intuitif untuk Anda.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Testimonials Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-12">Apa Kata Mereka?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-left">
+                        <div class="text-2xl text-yellow-400 mb-4">★★★★★</div>
+                        <p class="text-gray-600 italic mb-6">"EventFlow memudahkan saya menemukan acara yang sesuai minat. Saya tidak pernah ketinggalan informasi workshop penting."</p>
+                        <div class="font-bold">Budi Santoso</div>
+                    </div>
+                     <div class="bg-white p-8 rounded-lg shadow-lg text-left">
+                        <div class="text-2xl text-yellow-400 mb-4">★★★★☆</div>
+                        <p class="text-gray-600 italic mb-6">"Antarmukanya sangat intuitif dan banyak pilihan acara. Saya jadi lebih aktif di kegiatan kampus berkat platform ini."</p>
+                        <div class="font-bold">Siti Aminah</div>
+                    </div>
+                     <div class="bg-white p-8 rounded-lg shadow-lg text-left">
+                        <div class="text-2xl text-yellow-400 mb-4">★★★★★</div>
+                        <p class="text-gray-600 italic mb-6">"Informasi acara selalu up-to-date dan lengkap. Fitur kalendernya juga sangat membantu saya merencanakan jadwal."</p>
+                        <div class="font-bold">Dewi Lestari</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+                <div class="col-span-2 md:col-span-1">
+                     <h3 class="text-xl font-bold"><span class="text-orange-500">Event</span>Flow</h3>
+                    <p class="text-gray-400 mt-4 text-sm">Platform terdepan untuk menemukan dan mengelola acara terbaik di kota Anda.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Produk</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Ringkasan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Harga</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Fitur</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Perusahaan</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tentang Kami</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Media</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Karir</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold">Sumber Daya</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Peta Situs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Komunitas</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="font-semibold">Legal</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Ketentuan Layanan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-6 text-sm text-gray-500 flex justify-between">
+                <p>© 2025 EventFlow. Semua hak dilindungi.</p>
+                <p>Made with ❤️ in West Java</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

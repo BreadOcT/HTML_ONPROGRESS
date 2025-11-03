@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eventify — Landing Page</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --brand: #ff7a00;
+      --brand-700: #e56d00;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --bg: #ffffff;
+      --section: #f8fafc;
+      --card: #ffffff;
+      --ring: #e2e8f0;
+      --shadow: 0 10px 20px rgba(2, 8, 23, .08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: none
+    }
+
+    .container {
+      width: min(1120px, 92vw);
+      margin-inline: auto
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: .9rem 1.25rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: .2s transform ease, .2s background ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      background: var(--brand-700)
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, .9);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--ring);
+      z-index: 50
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0
+    }
+
+    .nav .left,
+    .nav .right {
+      display: flex;
+      align-items: center;
+      gap: 22px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-weight: 800;
+      color: var(--brand)
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--brand);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: var(--shadow)
+    }
+
+    .nav a {
+      color: var(--ink);
+      opacity: .8;
+      font-weight: 600
+    }
+
+    .nav a:hover {
+      opacity: 1
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      isolation: isolate
+    }
+
+    .hero-media {
+      height: 56vh;
+      min-height: 400px;
+      background: url('https://images.unsplash.com/photo-1446057032654-9d8885db76c6?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      border-radius: 0 0 var(--radius) var(--radius)
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .05) 60%);
+      border-radius: 0 0 var(--radius) var(--radius)
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: end;
+      padding: 3rem 0;
+      color: #fff
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .92rem;
+      opacity: .95
+    }
+
+    .eyebrow span {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      background: rgba(255, 255, 255, .16);
+      padding: .3rem .6rem;
+      border-radius: 999px
+    }
+
+    .title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.1;
+      margin: .75rem 0 1rem;
+      font-weight: 800
+    }
+
+    .sub {
+      opacity: .95;
+      max-width: 800px
+    }
+
+    .hero-cta {
+      margin-top: 1.25rem
+    }
+
+    /* CATEGORIES */
+    section {
+      padding: 64px 0
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      text-align: center;
+      margin: 0 0 26px;
+      font-weight: 800
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px
+    }
+
+    .grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr))
+    }
+
+    @media (max-width:900px) {
+      .grid.cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media (max-width:560px) {
+      .grid.cols-4 {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--ring);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px
+    }
+
+    .pill {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--ring);
+      box-shadow: var(--shadow);
+      font-size: 22px;
+      margin-bottom: 10px
+    }
+
+    .card h4 {
+      margin: 6px 0 6px;
+      font-size: 1.05rem
+    }
+
+    /* EVENTS */
+    .events {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px
+    }
+
+    @media (max-width:980px) {
+      .events {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .calendar {
+      background: var(--card);
+      border: 1px solid var(--ring);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px
+    }
+
+    .calendar table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center
+    }
+
+    .calendar th,
+    .calendar td {
+      padding: 10px;
+      border-radius: 10px
+    }
+
+    .calendar th {
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .calendar td.today {
+      background: rgba(255, 122, 0, .08);
+      font-weight: 700;
+      color: var(--brand)
+    }
+
+    .event-list .event {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--ring);
+      margin-bottom: 10px;
+      background: #fff;
+      box-shadow: var(--shadow)
+    }
+
+    .event .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #000;
+      flex: none;
+      background-size: cover;
+      background-position: center
+    }
+
+    .event .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      border: 1px solid var(--ring);
+      padding: .25rem .5rem;
+      border-radius: 999px;
+      font-size: .8rem;
+      color: var(--muted)
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px
+    }
+
+    @media (max-width:980px) {
+      .about {
+        grid-template-columns: 1fr
+      }
+    }
+
+    ul.checks {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0
+    }
+
+    ul.checks li {
+      margin: 6px 0;
+      padding-left: 26px;
+      position: relative
+    }
+
+    ul.checks li:before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--brand);
+      font-weight: 800
+    }
+
+    /* TESTIMONIALS */
+    .testi {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px
+    }
+
+    @media (max-width:980px) {
+      .testi {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .quote {
+      background: #fff;
+      border: 1px solid var(--ring);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px
+    }
+
+    .stars {
+      letter-spacing: 2px
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--section);
+      border-top: 1px solid var(--ring)
+    }
+
+    .footgrid {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: 18px
+    }
+
+    @media (max-width:980px) {
+      .footgrid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    .copyright {
+      margin-top: 24px;
+      color: var(--muted)
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header>
+    <div class="container nav">
+      <div class="left">
+        <div class="logo">
+          <span class="logo-badge">E</span> Eventify
+        </div>
+        <nav class="links" aria-label="Primary">
+          <a href="#">Home</a>
+          <a href="#">Fitur</a>
+          <a href="#">Harga</a>
+          <a href="#">Testimoni</a>
+          <a href="#">Kontak</a>
+        </nav>
+      </div>
+      <div class="right">
+        <a href="#">Login</a>
+        <a class="button" href="#">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="eyebrow">
+        <span>15 Feb 2024</span>
+        <span>Jakarta</span>
+        <span>Musik & Hiburan</span>
+      </div>
+      <h1 class="title">Konser Musik Kampus: Harmoni Senja</h1>
+      <p class="sub">Rasakan getaran musik yang menyatukan jiwa, dalam pengalaman konser kampus penuh euforia.</p>
+      <div class="hero-cta">
+        <a class="button" href="#">Daftar Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Jelajahi Berbagai Kategori Acara</h2>
+      <div class="grid cols-4">
+        <div class="card">
+          <div class="pill">🎵</div>
+          <h4>Music & Entertainment</h4>
+          <p class="muted">Konser, pertunjukan, hiburan malam.</p>
+        </div>
+        <div class="card">
+          <div class="pill">💡</div>
+          <h4>Tech & Startup</h4>
+          <p class="muted">Seminar, hackathon, demo day.</p>
+        </div>
+        <div class="card">
+          <div class="pill">🧘</div>
+          <h4>Lifestyle & Health</h4>
+          <p class="muted">Yoga, kelas sehat, talk.</p>
+        </div>
+        <div class="card">
+          <div class="pill">🎓</div>
+          <h4>Education & Workshop</h4>
+          <p class="muted">Pelatihan & skill building.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section style="background:var(--section)">
+    <div class="container">
+      <h2 class="section-title">Don't Miss Out: Upcoming Events</h2>
+      <div class="events">
+        <div class="calendar">
+          <h3 style="margin:0 0 8px">Februari 2024</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>M</th>
+                <th>S</th>
+                <th>S</th>
+                <th>R</th>
+                <th>K</th>
+                <th>J</th>
+                <th>S</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td></td>
+                <td></td>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>7</td>
+                <td>8</td>
+                <td>9</td>
+                <td class="today">10</td>
+                <td>11</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td>14</td>
+                <td>15</td>
+                <td>16</td>
+                <td>17</td>
+                <td>18</td>
+                <td>19</td>
+              </tr>
+              <tr>
+                <td>20</td>
+                <td>21</td>
+                <td>22</td>
+                <td>23</td>
+                <td>24</td>
+                <td>25</td>
+                <td>26</td>
+              </tr>
+              <tr>
+                <td>27</td>
+                <td>28</td>
+                <td>29</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="event-list">
+          <div class="event">
+            <div class="avatar"
+              style="background-image:url('https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=400&auto=format&fit=crop');">
+            </div>
+            <div class="meta">
+              <strong>Marketing Masterclass</strong>
+              <small class="muted">10:00 AM – 1:00 PM · Online Webinar</small>
+              <span class="badge">Bisnis</span>
+            </div>
+          </div>
+          <div class="event">
+            <div class="avatar"
+              style="background-image:url('https://images.unsplash.com/photo-1484417894907-623942c8ee29?q=80&w=400&auto=format&fit=crop');">
+            </div>
+            <div class="meta">
+              <strong>Developer Meetup</strong>
+              <small class="muted">7:00 PM · City Convention Center</small>
+              <span class="badge">Teknologi</span>
+            </div>
+          </div>
+          <div class="event">
+            <div class="avatar"
+              style="background-image:url('https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=400&auto=format&fit=crop');">
+            </div>
+            <div class="meta">
+              <strong>Wellness Workshop</strong>
+              <small class="muted">09:00 AM · Nest Studio</small>
+              <span class="badge">Kesehatan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="container about">
+      <div>
+        <h2 class="section-title" style="text-align:left;margin-bottom:10px">Tentang Kami</h2>
+        <p class="muted">Eventify hadir sebagai platform terdepan untuk menghubungkan Anda dengan berbagai acara menarik
+          di seluruh Indonesia. Misi kami adalah memudahkan Anda menemukan, mendaftar, dan berpartisipasi dalam acara
+          yang sesuai dengan minat dan kebutuhan Anda, sekaligus memberi pengalaman terbaik.</p>
+        <h4>Mengapa Memilih Eventify?</h4>
+        <ul class="checks">
+          <li>Pilihan Acara Terlengkap</li>
+          <li>Komunitas Aktif & Terhubung</li>
+          <li>Pengalaman Pengguna Terbaik</li>
+        </ul>
+      </div>
+      <div>
+        <img alt="Team" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1200&auto=format&fit=crop"
+          style="width:100%;border-radius:var(--radius);box-shadow:var(--shadow)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section style="background:var(--section)">
+    <div class="container">
+      <h2 class="section-title">Apa Kata Mereka?</h2>
+      <div class="testi">
+        <div class="quote">
+          <strong>Everly – Kampus</strong>
+          <p class="muted">“Platform event yang memudahkan kami mengelola acara kampus dengan rapi. Sungguh membantu!”
+          </p>
+          <div class="stars">★★★★★</div>
+          <small class="muted">Budi Santoso</small>
+        </div>
+        <div class="quote">
+          <strong>Anantawira</strong>
+          <p class="muted">“Antarmukanya sangat intuitif. Banyak pilihan acara menarik dan komunitasnya aktif!”</p>
+          <div class="stars">★★★★★</div>
+          <small class="muted">Bil Aminah</small>
+        </div>
+        <div class="quote">
+          <strong>Dewi Lestari</strong>
+          <p class="muted">“Informasi acara selalu up-to-date dan lengkap. Fitur reminder-nya sangat membantu.”</p>
+          <div class="stars">★★★★★</div>
+          <small class="muted">Dewi Lestari</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="padding:32px 0">
+      <div class="footgrid">
+        <div>
+          <div class="logo"><span class="logo-badge">E</span> Eventify</div>
+          <p class="muted" style="margin-top:8px">Platform terbaik untuk menemukan dan mengikuti berbagai acara di
+            sekitar Anda. Bangun jaringan dan pengalaman baru bersama komunitas.</p>
+        </div>
+        <div>
+          <strong>Produk</strong>
+          <ul class="muted" style="list-style:none;padding:0;margin:10px 0 0">
+            <li>Event Management</li>
+            <li>Ticketing</li>
+            <li>Promosi</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Perusahaan</strong>
+          <ul class="muted" style="list-style:none;padding:0;margin:10px 0 0">
+            <li>Tentang Kami</li>
+            <li>Karier</li>
+            <li>Blog</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Sumber Daya</strong>
+          <ul class="muted" style="list-style:none;padding:0;margin:10px 0 0">
+            <li>Bantuan</li>
+            <li>Pusat Dukungan</li>
+            <li>Status</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Legal</strong>
+          <ul class="muted" style="list-style:none;padding:0;margin:10px 0 0">
+            <li>Kebijakan Privasi</li>
+            <li>Syarat Layanan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">© 2024 Eventify.</div>
+    </div>
+  </footer>
+</body>
+
+</html>

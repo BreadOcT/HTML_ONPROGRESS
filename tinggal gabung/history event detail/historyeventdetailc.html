@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sejarah Event – Eventify Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f7f9; --card:#ffffff; --ink:#0f172a; --muted:#556079; --brand:#22c55e; --accent:#fde68a; --cta:#f59e0b;
+      --radius:16px; --shadow:0 12px 30px rgba(2,6,23,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:'Inter',system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #eef2f7}
+    .nav-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:14px 20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .brand-mark{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--brand),#16a34a)}
+    .menu{margin-left:auto;display:flex;gap:24px;color:var(--muted)}
+    .menu a{font-weight:600}
+    .menu a.active{color:var(--ink)}
+
+    /* HERO */
+    .hero{background:var(--accent)}
+    .hero-inner{max-width:1140px;margin:0 auto;padding:40px 20px;display:grid;gap:24px;grid-template-columns:1.1fr .9fr;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#1f2937}
+    .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+    h1{margin:10px 0 12px;font-size:clamp(28px,4.8vw,44px);line-height:1.15}
+    .lead{color:#1f2937;opacity:.9;max-width:60ch}
+    .cta{display:inline-block;margin-top:18px;background:var(--cta);color:#111827;font-weight:800;padding:12px 16px;border-radius:12px;box-shadow:0 10px 22px rgba(245,158,11,.35)}
+    .hero-media{border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+
+    /* SECTION */
+    .section{max-width:1140px;margin:26px auto;padding:0 20px}
+    .section h2{margin:0 0 14px}
+
+    /* GRID CARDS */
+    .grid{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+    .badge{position:absolute;top:10px;right:10px;background:#0ea5e9;color:white;font-weight:700;font-size:.8rem;padding:6px 10px;border-radius:999px}
+    .cover{position:relative;height:150px;background:#e5e7eb}
+    .cover img{width:100%;height:100%;object-fit:cover}
+    .body{padding:14px 14px 0}
+    .title{font-weight:700;margin:0 0 6px}
+    .meta{color:var(--muted);font-size:.925rem;margin-bottom:8px}
+    .rating{font-weight:700}
+    .list{margin:8px 0 0 16px;color:#111827}
+    .actions{padding:12px 14px}
+    .btn{display:inline-block;background:#f59e0b;color:#111827;font-weight:800;padding:10px 12px;border-radius:10px}
+
+    /* FOOTER */
+    .footer{background:#fff;margin-top:36px;border-top:1px solid #eef2f7}
+    .footer-inner{max-width:1140px;margin:0 auto;padding:28px 20px;display:grid;gap:24px;grid-template-columns:2fr 1fr 1fr 1fr 1fr}
+    .footer h4{margin:0 0 8px;font-size:1rem}
+    .footer a{display:block;color:var(--muted);margin:6px 0}
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px){
+      .hero-inner{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .footer-inner{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 560px){
+      .grid{grid-template-columns:1fr}
+      .footer-inner{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav" role="navigation">
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Eventify Solutions</div>
+      <nav class="menu" aria-label="Menu utama">
+        <a href="#">Beranda</a>
+        <a href="#">Event Mendatang</a>
+        <a href="#" class="active">Sejarah Event</a>
+        <a href="#">Tentang Kami</a>
+        <a href="#">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span>Sejarah Event</span></div>
+        <h1>Perjalanan Event yang Menginspirasi</h1>
+        <p class="lead">Telusuri kembali momen-momen berharga dari setiap event yang telah kami selenggarakan. Setiap acara adalah kisah yang terekam, dari festival yang ramai hingga konferensi yang mendalam.</p>
+        <a class="cta" href="#arsip">Jelajahi Event Mendatang</a>
+      </div>
+      <div class="hero-media" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1400&auto=format&fit=crop" alt="Suasana event" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ARSIP EVENT SELESAI -->
+  <section id="arsip" class="section">
+    <h2>Arsip Event Selesai</h2>
+    <div class="grid">
+      <!-- 1 -->
+      <article class="card">
+        <div class="cover"><span class="badge">Selesai</span><img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=1200&auto=format&fit=crop" alt="Festival Musik" /></div>
+        <div class="body">
+          <h3 class="title">Festival Musik Harmoni Alam</h3>
+          <div class="meta">22–23 Oktober 2023 · <span class="rating">⭐ 4.8</span></div>
+          <ul class="list">
+            <li>Penampilan artis pilihan</li>
+            <li>Zona kuliner</li>
+            <li>Pengalaman alam imersif</li>
+          </ul>
+        </div>
+        <div class="actions"><a class="btn" href="#">Lihat Detail</a></div>
+      </article>
+      <!-- 2 -->
+      <article class="card">
+        <div class="cover"><span class="badge">Selesai</span><img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1200&auto=format&fit=crop" alt="Konferensi Teknologi" /></div>
+        <div class="body">
+          <h3 class="title">Konferensi Teknologi Inovasi</h3>
+          <div class="meta">10 November 2023 · <span class="rating">⭐ 4.5</span></div>
+          <ul class="list">
+            <li>Sesi mentor</li>
+            <li>Demo teknologi terbaru</li>
+          </ul>
+        </div>
+        <div class="actions"><a class="btn" href="#">Lihat Detail</a></div>
+      </article>
+      <!-- 3 -->
+      <article class="card">
+        <div class="cover"><span class="badge">Selesai</span><img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?q=80&w=1200&auto=format&fit=crop" alt="Workshop memasak" /></div>
+        <div class="body">
+          <h3 class="title">Workshop Memasak</h3>
+          <div class="meta">05 Desember 2023 · <span class="rating">⭐ 4.7</span></div>
+          <ul class="list">
+            <li>Resep mudah untuk rumah</li>
+            <li>Tips dari chef</li>
+            <li>Sesi praktik langsung</li>
+          </ul>
+        </div>
+        <div class="actions"><a class="btn" href="#">Lihat Detail</a></div>
+      </article>
+      <!-- 4 -->
+      <article class="card">
+        <div class="cover"><span class="badge">Selesai</span><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=1200&auto=format&fit=crop" alt="Pameran sains" /></div>
+        <div class="body">
+          <h3 class="title">Pameran Sains dan Edukasi Anak</h3>
+          <div class="meta">15 Januari 2024 · <span class="rating">⭐ 4.9</span></div>
+          <ul class="list">
+            <li>Workshop robotika</li>
+            <li>Zona eksperimen sains interaktif</li>
+          </ul>
+        </div>
+        <div class="actions"><a class="btn" href="#">Lihat Detail</a></div>
+      </article>
+      <!-- 5 -->
+      <article class="card">
+        <div class="cover"><span class="badge">Selesai</span><img src="https://images.unsplash.com/photo-1520975682031-ae2dcedcb68f?q=80&w=1200&auto=format&fit=crop" alt="Lomba lari" /></div>
+        <div class="body">
+          <h3 class="title">Lomba Lari Marathon Amal</h3>
+          <div class="meta">03 Februari 2024 · <span class="rating">⭐ 4.6</span></div>
+          <ul class="list">
+            <li>Jalur lari pemandangan indah</li>
+            <li>Nomor khusus untuk donasi amal</li>
+          </ul>
+        </div>
+        <div class="actions"><a class="btn" href="#">Lihat Detail</a></div>
+      </article>
+      <!-- 6 -->
+      <article class="card">
+        <div class="cover"><span class="badge">Selesai</span><img src="https://images.unsplash.com/photo-1465310477141-6fb93167a273?q=80&w=1200&auto=format&fit=crop" alt="Pameran seni" /></div>
+        <div class="body">
+          <h3 class="title">Pameran Seni Kontemporer Lokal</h3>
+          <div class="meta">12 Maret 2024 · <span class="rating">⭐ 4.7</span></div>
+          <ul class="list">
+            <li>Karya seniman lokal berbakat</li>
+            <li>Live painting</li>
+            <li>Koleksi seni kontemporer</li>
+          </ul>
+        </div>
+        <div class="actions"><a class="btn" href="#">Lihat Detail</a></div>
+      </article>
+      <!-- 7 -->
+      <article class="card">
+        <div class="cover"><span class="badge">Selesai</span><img src="https://images.unsplash.com/photo-1585947962387-13ce1673d3a3?q=80&w=1200&auto=format&fit=crop" alt="Festival game" /></div>
+        <div class="body">
+          <h3 class="title">Festival Game Inovasi Virtual</h3>
+          <div class="meta">01 April 2024 · <span class="rating">⭐ 4.8</span></div>
+          <ul class="list">
+            <li>Turnamen esports</li>
+            <li>Demo game VR terbaru</li>
+            <li>Pameran pengembang game</li>
+          </ul>
+        </div>
+        <div class="actions"><a class="btn" href="#">Lihat Detail</a></div>
+      </article>
+      <!-- 8 -->
+      <article class="card">
+        <div class="cover"><span class="badge">Selesai</span><img src="https://images.unsplash.com/photo-1465447142348-e9952c393450?q=80&w=1200&auto=format&fit=crop" alt="Parade balon" /></div>
+        <div class="body">
+          <h3 class="title">Parade Balon Udara Fantasi</h3>
+          <div class="meta">12 Mei 2024 · <span class="rating">⭐ 4.9</span></div>
+          <ul class="list">
+            <li>Pemandangan udara menakjubkan</li>
+            <li>Hiburan keluarga</li>
+            <li>Penerbangan balon udara</li>
+          </ul>
+        </div>
+        <div class="actions"><a class="btn" href="#">Lihat Detail</a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:6px"><span class="brand-mark"></span> Eventify Solutions</div>
+        <div style="color:var(--muted)">Platform terkemuka untuk event dan pengalaman yang tak terlupakan.</div>
+        <div style="margin-top:8px;color:var(--muted)">© 2024 Eventify Solutions. Hak Cipta Dilindungi.</div>
+      </div>
+      <div>
+        <h4>Produk</h4>
+        <a href="#">Fitur</a>
+        <a href="#">Harga</a>
+        <a href="#">Integrasi</a>
+      </div>
+      <div>
+        <h4>Perusahaan</h4>
+        <a href="#">Tentang</a>
+        <a href="#">Karir</a>
+        <a href="#">Blog</a>
+      </div>
+      <div>
+        <h4>Sumber Daya</h4>
+        <a href="#">Dokumentasi</a>
+        <a href="#">Dukungan</a>
+        <a href="#">API</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#">Privasi</a>
+        <a href="#">Ketentuan</a>
+        <a href="#">Lisensi</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

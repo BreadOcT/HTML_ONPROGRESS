@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventPro - Pendaftaran Event</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat ikon Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Menggunakan font Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <nav class="container mx-auto max-w-6xl px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-gray-900 flex items-center">
+                <span class="w-8 h-8 flex items-center justify-center bg-orange-600 rounded-md mr-2">
+                    <!-- Menggunakan ikon yang relevan dengan event -->
+                    <i class="ph ph-calendar-check text-white text-lg"></i>
+                </span>
+                EventSphere
+            </a>
+            <!-- Link Navigasi -->
+            <div class="flex space-x-8 text-lg">
+                <a href="#" class="text-gray-600 hover:text-gray-900">Beranda</a>
+                <a href="#" class="font-semibold text-gray-900">Acara</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900">Tentang Kami</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Konten Utama (Latar Belakang Krem) -->
+    <main class="w-full bg-amber-50 py-16 px-6">
+        <div class="container mx-auto max-w-6xl grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            
+            <!-- Kolom Kiri: Detail Event -->
+            <div class="text-gray-800">
+                <!-- Gambar Event (Placeholder) -->
+                <img src="https://placehold.co/600x400/e0e7ff/6366f1?text=Konferensi" 
+                     alt="Orang-orang melihat layar digital interaktif" 
+                     class="w-full h-auto rounded-lg shadow-lg mb-8 object-cover">
+                
+                <h1 class="text-4xl font-bold mb-6">Konferensi Inovasi Teknologi 2024</h1>
+                
+                <div class="space-y-4 text-lg">
+                    <p>
+                        <strong class="font-semibold text-gray-900">Tanggal:</strong> 20 Oktober 2024
+                    </p>
+                    <p>
+                        <strong class="font-semibold text-gray-900">Waktu:</strong> 09:00 - 17:00 WIB
+                    </p>
+                    <p>
+                        <strong class="font-semibold text-gray-900">Lokasi:</strong> Pusat Konvensi Jakarta, Ruang Edelweiss
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Formulir Pendaftaran -->
+            <div class="bg-white p-8 md:p-12 rounded-lg shadow-xl">
+                <h2 class="text-3xl font-bold mb-4">Formulir Pendaftaran Event</h2>
+                <p class="text-gray-600 mb-8">
+                    Bergabunglah dengan webinar gratis kami untuk menjelajahi tren teknologi terbaru dan bagaimana inovasi membentuk masa depan.
+                </p>
+                
+                <form action="#" method="POST" class="space-y-6">
+                    <!-- Input Nama -->
+                    <div>
+                        <label for="nama" class="block text-sm font-medium text-gray-700 mb-2">Nama</label>
+                        <input type="text" id="nama" name="nama" 
+                               placeholder="Masukkan nama lengkap Anda" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent">
+                    </div>
+                    <!-- Input Email -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="email" name="email" 
+                               placeholder="Masukkan alamat email Anda" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent">
+                    </div>
+                    <!-- Input Nomor Telepon -->
+                    <div>
+                        <label for="telepon" class="block text-sm font-medium text-gray-700 mb-2">Nomor Telepon</label>
+                        <input type="tel" id="telepon" name="telepon" 
+                               placeholder="Masukkan nomor telepon Anda" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent">
+                    </div>
+                    <!-- Tombol Submit -->
+                    <div>
+                        <button type="submit" 
+                                class="w-full px-6 py-4 bg-orange-700 text-white font-bold rounded-lg shadow-md hover:bg-orange-800 transition-colors duration-300 text-lg focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2 mt-2">
+                            Daftar Sekarang
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer (di dalam area krem) -->
+    <footer class="w-full bg-amber-50 pb-16 px-6">
+        <div class="container mx-auto max-w-6xl border-t border-gray-300/80 pt-8 flex flex-col sm:flex-row justify-between items-center text-sm">
+            <a href="#" class="text-gray-700 hover:text-gray-900 mb-4 sm:mb-0">Sumber Daya</a>
+            <div class="flex space-x-5 text-gray-600">
+                <a href="#" class="hover:text-gray-900"><i class="ph ph-facebook-logo text-xl"></i></a>
+                <a href="#" class="hover:text-gray-900"><i class="ph ph-twitter-logo text-xl"></i></a>
+                <a href="#" class="hover:text-gray-900"><i class="ph ph-instagram-logo text-xl"></i></a>
+                <a href="#" class="hover:text-gray-900"><i class="ph ph-linkedin-logo text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Watermark Visily -->
+    <div class="bg-gray-100 p-3 text-left text-sm text-gray-600 shadow-inner">
+        Made with <span class="font-bold text-blue-600">Visily</span>
+    </div>
+
+</body>
+</html>

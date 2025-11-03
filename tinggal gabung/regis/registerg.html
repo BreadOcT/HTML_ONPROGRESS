@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Pendaftaran Peserta - EventPulse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .form-transition {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        <!-- Left Side: Information & Image -->
+        <div class="lg:w-1/2 bg-white flex flex-col justify-between p-8 lg:p-12">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">EventPulse</h1>
+                <nav class="mt-6 text-sm">
+                    <a href="#" class="text-gray-600 hover:text-orange-500 mr-6">Home</a>
+                    <a href="#" class="text-gray-600 hover:text-orange-500 mr-6">About</a>
+                    <a href="#" class="text-gray-600 hover:text-orange-500">Contact</a>
+                </nav>
+            </div>
+            
+            <div class="my-12">
+                 <!--  -->
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop" alt="Team collaborating" class="rounded-xl shadow-2xl w-full">
+                <h2 class="text-4xl font-extrabold text-gray-900 mt-8">Perjalanan Event Anda Dimulai di Sini!</h2>
+                <p class="text-gray-600 mt-4">Bergabunglah dengan EventPulse dan rasakan momen tak terlupakan. Daftar sebagai mahasiswa atau peserta umum di bawah ini.</p>
+            </div>
+            
+            <p class="text-xs text-gray-400">Dibuat dengan Visily</p>
+        </div>
+
+        <!-- Right Side: Registration Form -->
+        <div class="lg:w-1/2 bg-gray-50 flex items-center justify-center p-8 lg:p-12">
+            <div class="w-full max-w-md">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Pendaftaran Peserta</h2>
+                <p class="text-gray-600 mb-6">Pilih tipe peserta untuk memulai pendaftaran Anda.</p>
+                
+                <!-- Participant Type Toggle -->
+                <div class="flex bg-gray-200 rounded-lg p-1 mb-6">
+                    <button id="studentBtn" class="w-1/2 bg-orange-500 text-white font-semibold py-2 rounded-md shadow">Peserta Mahasiswa</button>
+                    <button id="publicBtn" class="w-1/2 text-gray-600 font-semibold py-2">Peserta Umum</button>
+                </div>
+
+                <!-- Registration Form -->
+                <form action="#" method="POST" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="full_name" class="block text-sm font-medium text-gray-700">Nama Lengkap</label>
+                            <input type="text" id="full_name" name="full_name" placeholder="John Doe" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="email" name="email" placeholder="john.doe@example.com" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                        
+                        <!-- Student Specific Fields -->
+                        <div id="studentFields" class="md:col-span-2 form-transition">
+                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="student_id" class="block text-sm font-medium text-gray-700">NIM</label>
+                                    <input type="text" id="student_id" name="student_id" placeholder="123456789" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                 <div>
+                                    <label for="faculty" class="block text-sm font-medium text-gray-700">Fakultas</label>
+                                    <input type="text" id="faculty" name="faculty" placeholder="Engineering" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label for="study_program" class="block text-sm font-medium text-gray-700">Program Studi</label>
+                                    <input type="text" id="study_program" name="study_program" placeholder="Computer Science" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label for="student_generation" class="block text-sm font-medium text-gray-700">Angkatan</label>
+                                    <input type="text" id="student_generation" name="student_generation" placeholder="2022" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Buat password" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                         <div>
+                            <label for="confirm_password" class="block text-sm font-medium text-gray-700">Konfirmasi Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="Konfirmasi password Anda" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                    </div>
+
+                    <button id="registerBtn" type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 mt-6">
+                        Daftar sebagai Mahasiswa
+                    </button>
+                </form>
+
+                <p class="mt-6 text-center text-sm text-gray-600">
+                    Sudah punya akun? 
+                    <a href="#" class="font-medium text-orange-500 hover:text-orange-600">
+                        Masuk
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const studentBtn = document.getElementById('studentBtn');
+        const publicBtn = document.getElementById('publicBtn');
+        const studentFields = document.getElementById('studentFields');
+        const registerBtn = document.getElementById('registerBtn');
+
+        studentBtn.addEventListener('click', () => {
+            // Show student fields
+            studentFields.style.maxHeight = studentFields.scrollHeight + 'px';
+            studentFields.style.opacity = '1';
+            studentFields.style.visibility = 'visible';
+
+            // Update button styles
+            studentBtn.classList.add('bg-orange-500', 'text-white', 'shadow');
+            publicBtn.classList.remove('bg-orange-500', 'text-white', 'shadow');
+            
+            // Update register button text
+            registerBtn.textContent = 'Daftar sebagai Mahasiswa';
+        });
+
+        publicBtn.addEventListener('click', () => {
+            // Hide student fields
+            studentFields.style.maxHeight = '0';
+            studentFields.style.opacity = '0';
+            studentFields.style.visibility = 'hidden';
+
+            // Update button styles
+            publicBtn.classList.add('bg-orange-500', 'text-white', 'shadow');
+            studentBtn.classList.remove('bg-orange-500', 'text-white', 'shadow');
+            
+            // Update register button text
+            registerBtn.textContent = 'Daftar sebagai Peserta Umum';
+        });
+    </script>
+</body>
+</html>
+
